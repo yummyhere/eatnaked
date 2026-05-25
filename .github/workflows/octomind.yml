@@ -1,0 +1,36 @@
+name: Octomind E2E Tests
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL to run tests against (e.g. Staging or Preview URL)'
+        required: true
+        default: 'https://eatnaked.la'
+
+jobs:
+  run-tests:
+    # Trigger either on manual run or when a preview/production deployment status is successful
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine Target URL
+        id: get-url
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "URL=${{ github.event.inputs.url }}" >> "$GITHUB_ENV"
+          else
+            echo "URL=${{ github.event.deployment_status.target_url }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Octomind Tests
+        uses: OctoMind-dev/automagically-action-execute@v2
+        with:
+          token: ${{ secrets.OCTOMIND_API_KEY }}
+          testTargetId: ${{ secrets.OCTOMIND_TEST_TARGET_ID }}
+          url: ${{ env.URL }}
+          blocking: true

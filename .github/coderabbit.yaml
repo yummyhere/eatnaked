@@ -1,0 +1,19 @@
+# CodeRabbit Configuration
+# For detailed configuration options, see: https://docs.coderabbit.ai/
+
+language: "en-US"
+reviews:
+  profile: "chill" # Options: chill, assertive, professional
+  request_reviews_by_default: true
+  collapse_walkthrough: false
+  path_filters:
+    - "!node_modules/**"
+    - "!package-lock.json"
+    - "!dist/**"
+    - "!build/**"
+    - "!public/**"
+  tools:
+    linter:
+      enabled: true
+    github-review:
+      enabled: true
