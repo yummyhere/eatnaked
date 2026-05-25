@@ -1,3 +1,4 @@
+// CodeRabbit Test Comment: testing automated PR review integration
 import { useState, useEffect } from "react";
 import "./App.css";
 
